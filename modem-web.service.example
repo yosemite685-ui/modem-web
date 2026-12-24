@@ -1,0 +1,21 @@
+# انسخه إلى /etc/systemd/system/modem-web.service وعدّل القيم
+[Unit]
+Description=Modem Web Panel (Huawei K3770/E1550)
+After=network.target
+
+[Service]
+User=abduirhman
+Group=dialout
+WorkingDirectory=/opt/modem-web
+Environment=MW_DIR=/opt/modem-web
+EnvironmentFile=-/opt/modem-web/.env
+ExecStart=/usr/bin/python3 /opt/modem-web/app.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

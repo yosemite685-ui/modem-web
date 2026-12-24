@@ -1,0 +1,275 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<title>لوحة الفلاشة — شريحة النت</title>
+<link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23070b14'/><g fill='%2338bdf8'><rect x='16' y='56' width='12' height='28' rx='4'/><rect x='34' y='42' width='12' height='42' rx='4'/><rect x='52' y='26' width='12' height='58' rx='4'/><rect x='70' y='10' width='12' height='74' rx='4' opacity='.35'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=v) }}">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-signal" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="13" width="3.5" height="8" rx="1"/><rect x="9" y="9" width="3.5" height="12" rx="1"/><rect x="15" y="5" width="3.5" height="16" rx="1"/><path d="M20.4 3.2a1 1 0 0 1 1.4.2 11 11 0 0 1 0 12 1 1 0 0 1-1.4.3 1.2 1.2 0 0 1-.2-1.6 8.6 8.6 0 0 0 0-9.7 1.1 1.1 0 0 1 .2-1.3z" opacity=".45"/></g></symbol>
+    <symbol id="i-simcard" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm1 10h10v6H7v-6z" opacity=".92"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l6 6.5h-3.7V19h-4.6V9.5H6L12 3z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21l-6-6.5h3.7V5h4.6v9.5H18L12 21z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 5V2L7.5 6.5 12 11V8a5 5 0 1 1-5 5H4.5A7.5 7.5 0 1 0 12 5z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.3a2 2 0 0 1 2.6.6l1.9 3.2a2 2 0 0 1-.3 2.5L9.3 10a12.7 12.7 0 0 0 4.6 4.6l1.4-1.5a2 2 0 0 1 2.5-.3l3.2 1.9a2 2 0 0 1 .6 2.6l-1 1.7a3 3 0 0 1-3.4 1.4A18.5 18.5 0 0 1 3.5 6.7a3 3 0 0 1 1.4-3.4z"/></symbol>
+    <symbol id="i-phone-in" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.3a2 2 0 0 1 2.6.6l1.9 3.2a2 2 0 0 1-.3 2.5L9.3 10a12.7 12.7 0 0 0 4.6 4.6l1.4-1.5a2 2 0 0 1 2.5-.3l3.2 1.9a2 2 0 0 1 .6 2.6l-1 1.7a3 3 0 0 1-3.4 1.4A18.5 18.5 0 0 1 3.5 6.7a3 3 0 0 1 1.4-3.4z"/><path fill="currentColor" d="M14.6 3.5h5.9v5.9h-2v-3.5l-4.6 4.6-1.4-1.4L17.1 4.5h-2.5z"/></symbol>
+    <symbol id="i-phone-out" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.3a2 2 0 0 1 2.6.6l1.9 3.2a2 2 0 0 1-.3 2.5L9.3 10a12.7 12.7 0 0 0 4.6 4.6l1.4-1.5a2 2 0 0 1 2.5-.3l3.2 1.9a2 2 0 0 1 .6 2.6l-1 1.7a3 3 0 0 1-3.4 1.4A18.5 18.5 0 0 1 3.5 6.7a3 3 0 0 1 1.4-3.4z"/><path fill="currentColor" d="M14.8 2.6h6.6v6.6h-2V6l-4.9 4.9-1.4-1.4L18 4.6h-3.2z"/></symbol>
+    <symbol id="i-missed" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.3a2 2 0 0 1 2.6.6l1.9 3.2a2 2 0 0 1-.3 2.5L9.3 10a12.7 12.7 0 0 0 4.6 4.6l1.4-1.5a2 2 0 0 1 2.5-.3l3.2 1.9a2 2 0 0 1 .6 2.6l-1 1.7a3 3 0 0 1-3.4 1.4A18.5 18.5 0 0 1 3.5 6.7a3 3 0 0 1 1.4-3.4z" opacity=".55"/><path fill="currentColor" d="M14.5 3.6 16 2l4 4.9-1.4 1.3zM16.9 3.2h6v2h-6v3.9l-3-3.9 3-4z" opacity="0"/><path fill="currentColor" d="M15.1 4.9l1.4-1.4 3.6 3.6V2.5h2v9h-9V9.5h4.9z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm6-3a6 6 0 0 1-12 0H4a8 8 0 0 0 6.5 7.9V22h3v-2.1A8 8 0 0 0 20 12h-2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 17.2 4.8 12.5l-1.4 1.4 6.1 6.1L20.6 9l-1.4-1.4z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C7.6 2 4 3.3 4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5c0-1.7-3.6-3-8-3zm0 2c3.9 0 6 .9 6 1.5S15.9 7 12 7 6 6.1 6 5.5 8.1 4 12 4zm6 13.5c0 .6-2.1 1.5-6 1.5s-6-.9-6-1.5v-3.4c1.4.7 3.5 1 6 1s4.6-.3 6-1V17.5zm0-5c0 .6-2.1 1.5-6 1.5s-6-.9-6-1.5V9.1c1.4.7 3.5 1 6 1s4.6-.3 6-1V12.5z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path fill="currentColor" d="M8.7 12 14 6.7 12.6 5.3 6 12l6.6 6.7L14 17.3z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5h-2v6l5 3 1-1.7-4-2.3z"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-ico"><svg class="i brand" aria-hidden="true"><use href="#i-signal"/></svg></span>
+    <div>
+      <div class="brand-name">لوحة الفلاشة</div>
+      <div class="brand-sub" id="brandSub">الحالة اللحظية · رسايل ومكالمات</div>
+    </div>
+  </div>
+  <div class="brand-badges">
+    <span class="chip chip-op" id="chipOp">—</span>
+    <span class="chip" id="chipTech">—</span>
+    <span class="chip" id="chipState">—</span>
+  </div>
+</header>
+
+<nav class="modembar wrap-top" id="modemBar" aria-label="اختيار المودم"></nav>
+
+<nav class="tabbar wrap-top" id="tabBar" aria-label="أقسام لوحة التحكم">
+  <button class="tab on" data-tab="home"><svg class="i"><use href="#i-signal"/></svg> الرئيسية</button>
+  <button class="tab" data-tab="consumption"><svg class="i"><use href="#i-clock"/></svg> باقات واستهلاك النت</button>
+  <button class="tab" data-tab="sms"><svg class="i"><use href="#i-chat"/></svg> الرسايل <span class="bubble" id="tabSmsBubble">0</span></button>
+  <button class="tab" data-tab="calls"><svg class="i"><use href="#i-phone"/></svg> المكالمات</button>
+  <button class="tab" data-tab="ussd"><svg class="i"><use href="#i-db"/></svg> استعلام</button>
+</nav>
+
+<main class="wrap">
+  <!-- ========== تبويب الرئيسية ========== -->
+  <section class="tabsec" id="tab-home" data-tab="home">
+    <div class="card" id="netListCard">
+      <h2>الشبكات (الشريحتين) <button class="btn small ghost" id="btnNetRefresh"><svg class="i"><use href="#i-refresh"/></svg> تحديث</button></h2>
+      <div class="netlist" id="netList"><div class="empty">…جاري الجمع</div></div>
+    </div>
+
+    <div class="grid grid-signal">
+      <div class="card card-gauge">
+        <h2>قوة الشبكة</h2>
+        <div class="gauge">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="g-bg" cx="100" cy="100" r="84"/>
+            <circle class="g-arc" id="gArc" cx="100" cy="100" r="84"/>
+          </svg>
+          <div class="g-mid">
+            <div class="g-pct" id="gPct">--%</div>
+            <div class="g-dbm" id="gDbm">-- dBm</div>
+          </div>
+        </div>
+        <div class="g-labels"><span>ضعيف</span><span id="gWord">جاري القياس…</span><span>ممتاز</span></div>
+        <svg class="spark" id="spark" viewBox="0 0 300 60" preserveAspectRatio="none"><polyline id="sparkLine" points=""/></svg>
+        <div class="card-note">بثِ لحظي متجدد كل ثانية من السيرفر مباشرة</div>
+      </div>
+
+      <div class="card card-net">
+        <h2>الشبكة والاتصال</h2>
+        <ul class="kv" id="netKv"></ul>
+        <div class="traffic" id="trafficBox">
+          <div><svg class="i t-ico"><use href="#i-down"/></svg><b id="tRx">—</b></div>
+          <div><svg class="i t-ico"><use href="#i-up"/></svg><b id="tTx">—</b></div>
+        </div>
+        <label class="lbl">APN</label>
+        <div class="row">
+          <input id="apn" value="internet" inputmode="latin">
+          <button class="btn ok" id="btnDataOn">تشغيل النت</button>
+          <button class="btn warn" id="btnDataOff">فصل</button>
+        </div>
+        <div id="dataMsg" class="mini-out hid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== تبويب الرسايل ========== -->
+  <section class="tabsec" id="tab-sms" data-tab="sms" hidden>
+    <div class="grid grid-two">
+      <div class="card">
+        <h2>الرسايل <span class="pill" id="smsPill"><svg class="i mini"><use href="#i-db"/></svg> محفوظة على اللاب</span></h2>
+        <p class="muted small">كل رسالة بتوصل: تُخزن على اللاب فوراً، والشريحة تفضى تلقائياً — يبقى دايماً في مساحة تستقبل بيها.</p>
+        <div class="nav-rows">
+          <button class="seg on" id="segAll">كل الرسايل</button>
+          <button class="seg" id="segUnread">الجديدة فقط</button>
+        </div>
+        <div class="inbox" id="inbox"><div class="empty">…بتحمّل من ذاكرة اللاب</div></div>
+        <button class="btn ghost" id="btnRefreshInbox"><svg class="i"><use href="#i-refresh"/></svg> تحديث</button>
+      </div>
+
+      <div class="col">
+        <div class="card sms-send">
+          <h2>إرسال رسالة</h2>
+          <input id="sNum" style="direction:ltr" placeholder="رقم مثل +2010XXXXXXXX" inputmode="tel">
+          <textarea id="sTxt" rows="3" placeholder="اكتب رسالتك…"></textarea>
+          <div class="sCount"><span id="segCount">0/70 حرف (الرسالة الأولى)</span></div>
+          <div class="row">
+            <button class="btn ok" id="btnSend"><svg class="i"><use href="#i-chat"/></svg> إرسال</button>
+          </div>
+          <div id="sMsg" class="mini-out hid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== تبويب المكالمات ========== -->
+  <section class="tabsec" id="tab-calls" data-tab="calls" hidden>
+    <div class="grid grid-two">
+      <div class="card" id="callBox" data-call="unused">
+        <h2>مكالمة جديدة <span class="chip mini" id="callStateTxt">بتجهز…</span> <span class="chip mini hi hid" id="callTimer"><svg class="i mini"><use href="#i-clock"/></svg> <b>00:00</b></span></h2>
+
+        <div class="dialnum row">
+          <input id="callNum" style="direction:ltr" placeholder="رقم: 0122xxxxxxxx" inputmode="tel">
+          <button class="btn ghost" id="btnBackspace" title="حذف"><svg class="i"><use href="#i-back"/></svg></button>
+        </div>
+
+        <div class="delpad" id="keypad">
+          <button data-d="1">1</button><button data-d="2">2</button><button data-d="3">3</button>
+          <button data-d="4">4</button><button data-d="5">5</button><button data-d="6">6</button>
+          <button data-d="7">7</button><button data-d="8">8</button><button data-d="9">9</button>
+          <button data-d="*">*</button><button data-d="0">0</button><button data-d="#">#</button>
+        </div>
+
+        <div class="row call-actions">
+          <button class="btn ok big" id="btnDial"><svg class="i"><use href="#i-phone-out"/></svg> رن</button>
+          <button class="btn ok big" id="btnAnswer" disabled><svg class="i"><use href="#i-phone-in"/></svg> اقبل</button>
+          <button class="btn warn big" id="btnHangup" disabled><svg class="i"><use href="#i-x"/></svg> إنهاء</button>
+          <button class="btn ghost big" id="btnMute"><svg class="i"><use href="#i-mic"/></svg> ميك</button>
+        </div>
+        <p class="muted small" id="callHelp">لو المكالمة شغالة: الكيباد بيبعت أرقام للمكالمة (DTMF) — زي لما تدوس 1 للقائمة الصوتية.</p>
+        <audio id="callAudio" autoplay></audio>
+      </div>
+
+      <div class="card">
+        <h2>سجل المكالمات</h2>
+        <div class="calllog" id="callLog"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== تبويب استعلام USSD ========== -->
+  <section class="tabsec" id="tab-ussd" data-tab="ussd" hidden>
+    <div class="grid grid-two">
+      <div class="card">
+        <h2>قوائم واستعلامات الشبكة</h2>
+        <div class="row">
+          <input id="uDial" style="direction:ltr" placeholder="مثال: *1#" inputmode="tel">
+          <button class="btn" id="btnUssd">إرسال</button>
+        </div>
+        <div class="ussd-chips" id="ussdPresets"></div>
+
+        <div class="ussd-session hid" id="ussdSession">
+          <div class="s-head">
+            <b>قائمة الشبكة</b>
+            <button class="btn small warn" id="btnUssdCancel">إلغاء الجلسة</button>
+          </div>
+          <pre class="s-text" id="ussdText"></pre>
+          <div class="ussd-optgrid" id="ussdOpt"></div>
+          <div class="row">
+            <input id="uDialReply" style="direction:ltr" placeholder="رد بخيار أو رقم…" inputmode="tel">
+            <button class="btn" id="btnUssdReply">إرسال الرد</button>
+          </div>
+        </div>
+
+        <div class="ussd-log" id="ussdLog"></div>
+      </div>
+
+      <div class="card">
+        <h2>دليل الرمز — استعلامات جاهزة</h2>
+        <p class="muted small">Aكواد سريعة محفوظة لكل شبكة. اختار نفس المودم اللي على الشبكة دي وبعدين دوس الاستعلام.</p>
+        <div id="ussdGuide" class="kv guide"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== تبويب الاستهلاك والباقات ========== -->
+  <section class="tabsec" id="tab-consumption" data-tab="consumption" hidden>
+    <div class="card card-consumption-head">
+      <div class="cs-topbar">
+        <div class="cs-info">
+          <h2>باقات واستهلاك شريحة الراوتر <span class="chip hi mini" id="csRouterStatus">متصل 4G</span></h2>
+          <p class="muted small">متابعة لحظية ومؤقتات تنازلية حية لكروت فكة اتصالات المشحونة على الراوتر (D-Link DWR-M920)</p>
+        </div>
+        <div class="cs-actions">
+          <button class="btn ghost small" id="btnRefreshConsumption"><svg class="i"><use href="#i-refresh"/></svg> تحديث الاستهلاك</button>
+        </div>
+      </div>
+      <div class="cs-meta-grid">
+        <div class="cs-meta-item">
+          <span class="cs-lbl">رقم الشريحة في الراوتر</span>
+          <span class="cs-val" id="csLine">—</span>
+        </div>
+        <div class="cs-meta-item">
+          <span class="cs-lbl">عنوان الراوتر (IP)</span>
+          <span class="cs-val" id="csRouterIp">--</span>
+        </div>
+        <div class="cs-meta-item">
+          <span class="cs-lbl">رصيد محفظة اتصالات كاش</span>
+          <span class="cs-val hi" id="csWalletBal">22.50 ج.م</span>
+        </div>
+        <div class="cs-meta-item">
+          <span class="cs-lbl">آخر فحص وتحديث</span>
+          <span class="cs-val muted small" id="csLastSync">الآن</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- شبكة الكروت النشطة والمؤقتات -->
+    <div class="consumption-cards" id="consumptionCardsList">
+      <div class="empty">جاري تحميل الباقات…</div>
+    </div>
+
+    <!-- كارت الإجراءات السريعة للمحفظة والراوتر -->
+    <div class="card cs-quick-actions">
+      <h2>شحن فوري من محفظة اتصالات كاش <span class="chip mini">PIN المحفظة محفوظ</span></h2>
+      <p class="muted small">يمكنك شحن كارت فكة جديد مباشرة من محفظة اتصالات كاش إلى راوتر النت بنقرة واحدة.</p>
+      <div class="cs-btn-row">
+        <button class="btn bad" id="btnQuickRechargeVideo"><svg class="i"><use href="#i-clock"/></svg> شحن كارت فيديو 30 ج (360 دقيقة)</button>
+        <button class="btn ok" id="btnQuickRechargeSocial"><svg class="i"><use href="#i-clock"/></svg> شحن كارت سوشيال 30 ج (360 دقيقة)</button>
+        <button class="btn ok" id="btnQuickRechargeMega"><svg class="i"><use href="#i-signal"/></svg> شحن كارت ميجابايتس 30 ج (750 ميجا)</button>
+        <button class="btn ghost" id="btnQuickQueryWallet"><svg class="i"><use href="#i-db"/></svg> فحص رصيد المحفظة الآن (*777#)</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>modem-web · مشروع مفتوح المصدر · محلي على اللاب القديم 192.168.0.100</span>
+  </footer>
+</main>
+
+<div class="toast hid" id="toast"></div>
+
+<div class="ringdrop hid" id="ringUI">
+  <div class="rd-card">
+    <div class="rd-ico"><svg class="i"><use href="#i-phone-in"/></svg></div>
+    <div class="rd-num" id="rdNum">—</div>
+    <div class="rd-txt">مكالمة قادمة من الفلاشة</div>
+    <div class="row">
+      <button class="btn ok big" id="rdAccept"><svg class="i"><use href="#i-phone-in"/></svg> اقبل</button>
+      <button class="btn warn big" id="rdReject"><svg class="i"><use href="#i-x"/></svg> ارفض</button>
+    </div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='app.js', v=v) }}"></script>
+</body>
+</html>
